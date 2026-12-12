@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenvobird — Tell us who you're looking for. We bring back the leads.</title>
+  <meta name="description" content="Zenvobird watches communities, competitors, reviews, and your own website — bringing leads with screenshot proof into one calm, 30-second approval flow." />
+  <meta name="theme-color" content="#F7F6F3" id="themeColorMeta" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 88'%3E%3Cpath fill='%230878F9' d='M5 36C25 51 40 38 49 20C59 0 87 1 98 22L117 29L99 35C98 65 72 82 42 77C21 73 9 57 5 36Z'/%3E%3Cpath fill='%23fff' d='M14 55C40 76 76 65 98 34C91 67 66 85 39 78C27 75 19 65 14 55Z'/%3E%3Ccircle cx='83' cy='19' r='4' fill='%230B3275'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Quiet 4-Item Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a href="#today" class="brand-lockup" id="brandHomeLink" aria-label="Zenvobird home">
+        <svg class="brand-svg" viewBox="0 0 120 88" width="27" height="20" fill="none" aria-hidden="true">
+          <path fill="#0878F9" d="M5 36C25 51 40 38 49 20C59 0 87 1 98 22L117 29L99 35C98 65 72 82 42 77C21 73 9 57 5 36Z"/>
+          <path fill="#FFFFFF" d="M14 55C40 76 76 65 98 34C91 67 66 85 39 78C27 75 19 65 14 55Z"/>
+          <circle cx="83" cy="19" r="4" fill="#0B3275"/>
+        </svg>
+        <span class="brand-name">Zenvobird</span>
+      </a>
+
+      <nav class="nav-list" aria-label="Main sections">
+        <button type="button" class="nav-item active" data-view="today" id="navToday">
+          <span class="nav-item-left">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span data-i18n="nav_today">Today</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="messages" id="navMessages">
+          <span class="nav-item-left">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="nav_messages">Messages</span>
+          </span>
+          <span class="nav-count" id="badgeMessages">5</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="searches" id="navSearches">
+          <span class="nav-item-left">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <span data-i18n="nav_searches">Searches</span>
+          </span>
+          <span class="nav-dot-warn" id="badgeSearchWarn" title="1 search needs your login" hidden></span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="settings" id="navSettings">
+          <span class="nav-item-left">
+            <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+            <span data-i18n="nav_settings">Settings</span>
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Ultra-Minimal Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="#today" class="mobile-brand" aria-label="Zenvobird">
+            <svg viewBox="0 0 120 88" width="24" height="18" fill="none" aria-hidden="true">
+              <path fill="#0878F9" d="M5 36C25 51 40 38 49 20C59 0 87 1 98 22L117 29L99 35C98 65 72 82 42 77C21 73 9 57 5 36Z"/>
+              <path fill="#FFFFFF" d="M14 55C40 76 76 65 98 34C91 67 66 85 39 78C27 75 19 65 14 55Z"/>
+              <circle cx="83" cy="19" r="4" fill="#0B3275"/>
+            </svg>
+            <span class="brand-name-sm">Zenvobird</span>
+          </a>
+
+          <div class="status-line" id="statusCluster">
+            <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+            <span class="status-text" id="topStatusText">Checked 8m ago</span>
+            <span class="status-sep" aria-hidden="true">&middot;</span>
+            <span class="status-next" id="topNextText">Next check at 9:00 AM</span>
+            <span class="status-sep" aria-hidden="true">&middot;</span>
+            <button type="button" class="status-action" id="checkNowBtn">Check now</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="popover-anchor">
+            <button type="button" class="icon-btn" id="alertsBellBtn" aria-label="Alerts" aria-expanded="false" aria-controls="alertsPopover">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-dot" id="alertsUnreadDot"></span>
+            </button>
+
+            <div class="popover-panel alerts-popover" id="alertsPopover" role="dialog" aria-label="Alerts" hidden>
+              <div class="popover-head">
+                <strong>Alerts</strong>
+                <button type="button" class="quiet-link" id="markAlertsReadBtn">Mark read</button>
+              </div>
+              <div class="alerts-list" id="alertsList"></div>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <button type="button" class="avatar-btn" id="profileMenuBtn" aria-label="Account menu" aria-expanded="false" aria-controls="profilePopover">
+              <span class="avatar-circle" id="headerAvatar">J</span>
+            </button>
+
+            <div class="popover-panel profile-popover" id="profilePopover" role="menu" aria-label="Account menu" hidden>
+              <div class="profile-head">
+                <div class="profile-name" id="menuBizName">Austin Shine Detailing</div>
+                <div class="profile-meta" id="menuPlanMeta">Starter · $20/mo · Every 24h</div>
+              </div>
+              <div class="popover-divider"></div>
+
+              <button type="button" class="menu-row" id="menuAskBtn" role="menuitem">
+                <span class="menu-row-label">Ask Zenvobird</span>
+                <span class="menu-pill" id="askQuotaPill">3 free</span>
+              </button>
+
+              <button type="button" class="menu-row" id="menuBriefBtn" role="menuitem">
+                <span class="menu-row-label">Monday market brief</span>
+              </button>
+
+              <button type="button" class="menu-row" id="menuDarkToggle" role="menuitem">
+                <span class="menu-row-label">Dark mode</span>
+                <span class="mini-switch" id="menuDarkSwitch" aria-hidden="true"></span>
+              </button>
+
+              <div class="menu-row menu-row-select">
+                <label class="menu-row-label" for="menuLangSelect">Language</label>
+                <select id="menuLangSelect" class="inline-select" aria-label="Language">
+                  <option value="en">English</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                  <option value="pt">Português</option>
+                  <option value="it">Italiano</option>
+                </select>
+              </div>
+
+              <button type="button" class="menu-row" id="menuRunSetup" role="menuitem">
+                <span class="menu-row-label">Try 20-second setup</span>
+              </button>
+
+              <button type="button" class="menu-row" id="menuWhatChanged" role="menuitem">
+                <span class="menu-row-label">What changed</span>
+              </button>
+
+              <div class="popover-divider"></div>
+
+              <button type="button" class="menu-row menu-row-danger" id="menuSignOut" role="menuitem">
+                <span class="menu-row-label">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Viewport -->
+      <main class="page-main" id="pageMain">
+        <!-- SCREEN 1: TODAY (Single-Focus Decision Flow + Quiet Progressive Whispers) -->
+        <section class="view-section active" id="view-today" aria-labelledby="todayHeading">
+          <div class="focus-stage">
+            <div class="focus-header">
+              <h1 class="focus-title" id="todayHeading">5 people near Austin need <em>detailing today</em></h1>
+              <p class="focus-subtitle" id="todaySubtitle">Review and tap Send &mdash; takes 30 seconds.</p>
+            </div>
+
+            <!-- Single Active Lead / Pitch / Review / Follow-Up Focus Card -->
+            <div id="focusCardSlot"></div>
+
+            <!-- Organic Auto-Send Offer (only after user sends 2+ replies) -->
+            <div class="quiet-offer" id="todayAutoSendPrompt" hidden>
+              <span>You've sent <strong id="approvedCountInline">2</strong> replies. Let Zenvobird send strong matches automatically?</span>
+              <div class="quiet-offer-actions">
+                <button type="button" class="quiet-link-primary" id="todayEnableAutoSendBtn">Turn on auto-send</button>
+                <button type="button" class="quiet-link" id="todayDismissAutoSendBtn">Not yet</button>
+              </div>
+            </div>
+
+            <!-- Calm Whispers Underneath (Zero 2-column clutter, full real features accessible in 1 click) -->
+            <div class="whisper-stack">
+              <button type="button" class="whisper-row" id="competitorWhisperBtn">
+                <span class="whisper-dot whisper-dot-warn" aria-hidden="true"></span>
+                <span class="whisper-text" id="competitorWhisperText">1 competitor price drop &middot; Capital Auto Spa Full Detail $220 &rarr; $195</span>
+                <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <div class="whisper-qday-wrap" id="qdayWhisperWrap">
+                <button type="button" class="whisper-row" id="qdayToggleBtn" aria-expanded="false">
+                  <span class="whisper-dot whisper-dot-blue" aria-hidden="true"></span>
+                  <span class="whisper-text" id="qdayWhisperText"><strong>Question of the day</strong> &middot; Do you offer weekend ceramic coating appointments?</span>
+                  <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <form class="qday-inline-form" id="qdayInlineForm" hidden>
+                  <input type="text" id="qdayAnswerInput" class="text-input" placeholder="Short answer (Zenvobird remembers this for future replies)…" required />
+                  <div class="qday-inline-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">Save to memory</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="qdaySkipBtn">Dismiss</button>
+                  </div>
+                </form>
+              </div>
+
+              <button type="button" class="whisper-row" id="mondayBriefWhisperBtn">
+                <span class="whisper-dot whisper-dot-ok" aria-hidden="true"></span>
+                <span class="whisper-text" id="briefWhisperText"><strong>Your brief</strong> &middot; 14 local asks this week &middot; SUV interiors trending up</span>
+                <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: MESSAGES (Unified Approval Queue: Replies, Smart Pitch, Reviews, Follow-ups + Auto Post) -->
+        <section class="view-section" id="view-messages" aria-labelledby="messagesHeading" hidden>
+          <div class="editorial-col">
+            <div class="section-header">
+              <div>
+                <h1 class="section-h1" id="messagesHeading">Messages</h1>
+                <p class="section-sub">Lead replies, Smart Pitch, review responses, follow-ups, and Auto Post in one queue.</p>
+              </div>
+              <div class="section-actions">
+                <label class="inline-toggle" for="autoSendToggle">
+                  <span>Auto-send</span>
+                  <input type="checkbox" id="autoSendToggle" class="sr-only" />
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+                <button type="button" class="btn btn-primary btn-sm" id="openComposeBtn">Compose</button>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <div class="underline-tabs" role="tablist" aria-label="Message views">
+                <button type="button" class="u-tab active" data-msg-tab="queue" role="tab" aria-selected="true" id="tabMsgQueue">
+                  Waiting <span class="u-count" id="countMsgQueue">5</span>
+                </button>
+                <button type="button" class="u-tab" data-msg-tab="autopost" role="tab" aria-selected="false" id="tabMsgAutoPost">
+                  Auto Post <span class="u-count" id="countMsgAutoPost">2</span>
+                </button>
+                <button type="button" class="u-tab" data-msg-tab="sent" role="tab" aria-selected="false" id="tabMsgSent">
+                  Sent <span class="u-count" id="countMsgSent">3</span>
+                </button>
+                <button type="button" class="u-tab" data-msg-tab="skipped" role="tab" aria-selected="false" id="tabMsgSkipped">
+                  Skipped <span class="u-count" id="countMsgSkipped">0</span>
+                </button>
+              </div>
+
+              <select id="channelFilterSelect" class="minimal-select" aria-label="Filter by channel">
+                <option value="all">All channels</option>
+                <option value="Email">Email &amp; Smart Pitch</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Nextdoor">Nextdoor</option>
+                <option value="Reddit">Reddit</option>
+                <option value="Google">Google Reviews</option>
+              </select>
+            </div>
+
+            <div class="quiet-offer" id="messagesAutoSendPrompt" hidden>
+              <span>These drafts fit your voice. Turn on auto-send for strong matches?</span>
+              <div class="quiet-offer-actions">
+                <button type="button" class="quiet-link-primary" id="msgEnableAutoSendBtn">Turn on</button>
+                <button type="button" class="quiet-link" id="msgDismissAutoSendBtn">Not yet</button>
+              </div>
+            </div>
+
+            <div class="clean-stack" id="messagesList"></div>
+          </div>
+        </section>
+
+        <!-- SCREEN 3: SEARCHES (Lead Sources + Competitors + Own Website & Ways to Improve) -->
+        <section class="view-section" id="view-searches" aria-labelledby="searchesHeading" hidden>
+          <div class="editorial-col">
+            <div class="section-header">
+              <div>
+                <h1 class="section-h1" id="searchesHeading">Searches</h1>
+                <p class="section-sub" id="searchesCadenceSub">6 of 100 searches active &middot; Checked every 24 hours on Starter.</p>
+              </div>
+              <div class="section-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="openStarterPagesBtn">Suggest pages</button>
+                <button type="button" class="btn btn-primary btn-sm" id="searchesAddBtn">Add search</button>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <div class="underline-tabs" role="tablist" aria-label="Search sections">
+                <button type="button" class="u-tab active" data-search-tab="all" role="tab" aria-selected="true">
+                  All <span class="u-count" id="countSearchAll">7</span>
+                </button>
+                <button type="button" class="u-tab" data-search-tab="leads" role="tab" aria-selected="false">
+                  Lead sources <span class="u-count" id="countSearchLeads">4</span>
+                </button>
+                <button type="button" class="u-tab" data-search-tab="competitors" role="tab" aria-selected="false">
+                  Competitors <span class="u-count" id="countSearchComp">3</span>
+                </button>
+                <button type="button" class="u-tab" data-search-tab="mysite" role="tab" aria-selected="false">
+                  My website
+                </button>
+              </div>
+
+              <input type="search" id="searchFilterInput" class="minimal-search" placeholder="Filter…" aria-label="Filter searches" />
+            </div>
+
+            <div id="searchesContentSlot"></div>
+          </div>
+        </section>
+
+        <!-- SCREEN 4: SETTINGS -->
+        <section class="view-section" id="view-settings" aria-labelledby="settingsHeading" hidden>
+          <div class="editorial-col editorial-narrow">
+            <div class="section-header">
+              <div>
+                <h1 class="section-h1" id="settingsHeading">Settings</h1>
+                <p class="section-sub">Business profile, connected accounts, alerts, plan speed, and support.</p>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <div class="underline-tabs" role="tablist" aria-label="Settings sections">
+                <button type="button" class="u-tab active" data-settings-tab="business" role="tab" aria-selected="true" id="tabSetBusiness">Business</button>
+                <button type="button" class="u-tab" data-settings-tab="accounts" role="tab" aria-selected="false" id="tabSetAccounts">Accounts</button>
+                <button type="button" class="u-tab" data-settings-tab="billing" role="tab" aria-selected="false" id="tabSetBilling">Plan &amp; Alerts</button>
+                <button type="button" class="u-tab" data-settings-tab="preferences" role="tab" aria-selected="false" id="tabSetPrefs">Support &amp; Prefs</button>
+              </div>
+            </div>
+
+            <!-- Settings: Business + Logo Upload + Business Memory -->
+            <div class="settings-panel active" id="settings-business">
+              <form class="surface-card form-stack" id="businessForm">
+                <div class="logo-row">
+                  <div class="logo-preview" id="settingsLogoPreview">AS</div>
+                  <div class="logo-copy">
+                    <div class="field-label">Business logo</div>
+                    <p class="field-hint">Shown on your workspace and shared proof pages. PNG, JPG, or SVG.</p>
+                    <div class="logo-btns">
+                      <label class="btn btn-secondary btn-sm" for="logoFileInput">Upload logo</label>
+                      <input type="file" id="logoFileInput" accept="image/*" class="sr-only" />
+                      <button type="button" class="btn btn-ghost btn-sm" id="removeLogoBtn" hidden>Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label class="field-label" for="bizNameInput">Business name</label>
+                    <input type="text" id="bizNameInput" class="text-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label" for="bizTradeInput">What you do</label>
+                    <input type="text" id="bizTradeInput" class="text-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label" for="bizLocationInput">Service area</label>
+                    <input type="text" id="bizLocationInput" class="text-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="field-label" for="bizWebsiteInput">Website</label>
+                    <input type="text" id="bizWebsiteInput" class="text-input" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="bizToneInput">Reply style</label>
+                  <textarea id="bizToneInput" class="text-input text-area" rows="2"></textarea>
+                </div>
+
+                <div class="form-foot">
+                  <button type="submit" class="btn btn-primary btn-sm">Save changes</button>
+                </div>
+              </form>
+
+              <div class="surface-card spaced-card">
+                <div class="group-label">What Zenvobird remembers about your business</div>
+                <p class="field-hint" style="margin-bottom:12px">Saved from your Question of the Day answers so replies stay accurate.</p>
+                <ul class="memory-list" id="businessMemoryList"></ul>
+              </div>
+            </div>
+
+            <!-- Settings: Multi-Inbox Email + Saved Community Logins -->
+            <div class="settings-panel" id="settings-accounts" hidden>
+              <div class="surface-card">
+                <div class="group-label">Email inboxes (up to 50 Smart Pitches/day per inbox)</div>
+                <div class="account-rows" id="emailAccountsList"></div>
+                <div class="section-divider"></div>
+                <div class="group-label">Saved community &amp; review logins</div>
+                <div class="account-rows" id="socialAccountsList"></div>
+              </div>
+            </div>
+
+            <!-- Settings: Plan (Starter/Growth/Pro) + SMS/Digest Alerts -->
+            <div class="settings-panel" id="settings-billing" hidden>
+              <div class="surface-card form-stack">
+                <div class="group-label">One product. Everything included.</div>
+                <p class="field-hint">Every plan includes up to 100 searches, screenshot proof, Smart Email, Auto Post, and competitor alerts. Pick your check speed.</p>
+                <div class="plan-list" id="planSelectorGrid">
+                  <label class="plan-row" data-plan="24h">
+                    <input type="radio" name="planSpeed" value="24h" class="sr-only" />
+                    <div class="plan-row-left">
+                      <strong>Starter</strong>
+                      <span>Checks every 24 hours</span>
+                    </div>
+                    <span class="plan-row-price">$20/mo</span>
+                  </label>
+                  <label class="plan-row" data-plan="12h">
+                    <input type="radio" name="planSpeed" value="12h" class="sr-only" />
+                    <div class="plan-row-left">
+                      <strong>Growth <span class="plan-tag">Most popular</span></strong>
+                      <span>Checks every 12 hours</span>
+                    </div>
+                    <span class="plan-row-price">$30/mo</span>
+                  </label>
+                  <label class="plan-row" data-plan="6h">
+                    <input type="radio" name="planSpeed" value="6h" class="sr-only" />
+                    <div class="plan-row-left">
+                      <strong>Pro</strong>
+                      <span>Checks every 6 hours</span>
+                    </div>
+                    <span class="plan-row-price">$40/mo</span>
+                  </label>
+                </div>
+                <p class="billing-foot" id="billingCurrentLine">7-day free trial &middot; Starter ($20/month) &middot; Next check at 9:00 AM.</p>
+              </div>
+
+              <div class="surface-card spaced-card">
+                <div class="group-label">Alerts &amp; digests</div>
+                <div class="pref-row">
+                  <div>
+                    <strong>Hot-lead SMS texts</strong>
+                    <p class="field-hint">Text me right away when a high-intent local lead is caught.</p>
+                  </div>
+                  <label class="inline-toggle" for="toggleSmsHot">
+                    <input type="checkbox" id="toggleSmsHot" class="sr-only" />
+                    <span class="toggle-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <strong>Scan wrap-up text</strong>
+                    <p class="field-hint">One short summary text after each scheduled check finishes.</p>
+                  </div>
+                  <label class="inline-toggle" for="toggleSmsWrap">
+                    <input type="checkbox" id="toggleSmsWrap" class="sr-only" />
+                    <span class="toggle-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <strong>Daily email digest &amp; Monday market brief</strong>
+                    <p class="field-hint">Morning summary of new leads, competitor moves, and top asks.</p>
+                  </div>
+                  <label class="inline-toggle" for="toggleDailyDigest">
+                    <input type="checkbox" id="toggleDailyDigest" class="sr-only" />
+                    <span class="toggle-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings: Real-Person Support + Display & Preferences -->
+            <div class="settings-panel" id="settings-preferences" hidden>
+              <div class="surface-card form-stack">
+                <div>
+                  <div class="group-label">Zenvobird Support</div>
+                  <p class="field-hint">A real person reads every reply. Ask for help with a search, login, or billing.</p>
+                </div>
+                <form id="supportForm" class="form-stack">
+                  <textarea id="supportMessageInput" class="text-input text-area" rows="2" placeholder="Tell us what you need help with…" required></textarea>
+                  <div class="form-foot">
+                    <button type="submit" class="btn btn-secondary btn-sm">Send to support</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="surface-card spaced-card">
+                <div class="pref-row">
+                  <div>
+                    <strong>Dark mode</strong>
+                    <p class="field-hint">Low-glare dark appearance across every page.</p>
+                  </div>
+                  <label class="inline-toggle" for="settingsDarkToggle">
+                    <input type="checkbox" id="settingsDarkToggle" class="sr-only" />
+                    <span class="toggle-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+
+                <div class="pref-row">
+                  <div>
+                    <strong>Language</strong>
+                    <p class="field-hint">Interface language across menus and notifications.</p>
+                  </div>
+                  <select id="settingsLangSelect" class="minimal-select" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="pt">Português</option>
+                    <option value="it">Italiano</option>
+                  </select>
+                </div>
+
+                <div class="pref-row">
+                  <div>
+                    <strong>Reset preview data</strong>
+                    <p class="field-hint">Restore original sample leads, receipts, and unconnected inbox.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="resetDemoBtn">Reset</button>
+                </div>
+              </div>
+
+              <details class="danger-disclosure">
+                <summary>Account deletion</summary>
+                <div class="danger-body">
+                  <p>Permanently remove your workspace, saved searches, and connected accounts.</p>
+                  <button type="button" class="btn btn-danger btn-sm" id="deleteAccountBtn">Delete account</button>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Clean 4-Tab Mobile Bottom Bar -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-item active" data-view="today" id="mNavToday">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Today</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-view="messages" id="mNavMessages">
+        <span class="m-icon-wrap">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="m-badge" id="mBadgeMessages">5</span>
+        </span>
+        <span>Messages</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-view="searches" id="mNavSearches">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Searches</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-view="settings" id="mNavSettings">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: 20-Second Setup -->
+  <div class="modal-backdrop" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-top">
+        <span class="modal-kicker">20-second setup</span>
+        <button type="button" class="icon-btn" data-close-modal="onboardingModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="onboardingFormWrap">
+        <h2 class="modal-title" id="onboardingTitle">Tell us who you're looking for.</h2>
+        <p class="modal-desc">One answer builds your profile, checks your own site, finds local competitors, and pulls your first verified leads right now.</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset="detailing">Auto detailing · Austin</button>
+          <button type="button" class="preset-chip" data-preset="hvac">HVAC repair · Denver</button>
+          <button type="button" class="preset-chip" data-preset="roofing">Roofing · Tampa</button>
+        </div>
+
+        <form id="onboardingForm" class="form-stack">
+          <div class="form-field">
+            <label class="field-label" for="obTrade">What does your business do?</label>
+            <input type="text" id="obTrade" class="text-input" value="Mobile auto detailing" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label class="field-label" for="obLocation">City or service area</label>
+              <input type="text" id="obLocation" class="text-input" value="Austin, TX" required />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="obWebsite">Your website</label>
+              <input type="text" id="obWebsite" class="text-input" value="austinshine.com" />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-ghost" data-close-modal="onboardingModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Find leads right now</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="onboardingProgressWrap" class="scan-progress" hidden>
+        <h2 class="modal-title">Running your first live search&hellip;</h2>
+        <p class="modal-desc" id="obProgressSubtitle">Checking local communities and competitors.</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="obProgressBar"></div>
+        </div>
+        <ul class="progress-steps" id="obProgressSteps">
+          <li data-step="0"><span class="p-dot"></span>Auto-filling business profile &amp; checking your site form</li>
+          <li data-step="1"><span class="p-dot"></span>Finding local competitors &amp; capturing baseline prices</li>
+          <li data-step="2"><span class="p-dot"></span>Scanning local groups &amp; forums with screenshot proof</li>
+          <li data-step="3"><span class="p-dot"></span>Drafting ready-to-send replies &amp; Smart Pitches</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Just-in-Time Connect Inbox + Simple Checkbox (Only on first Send!) -->
+  <div class="modal-backdrop" id="connectSendModal" role="dialog" aria-modal="true" aria-labelledby="connectSendTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-top">
+        <span class="modal-kicker">One quick step before sending</span>
+        <button type="button" class="icon-btn" data-close-modal="connectSendModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <h2 class="modal-title" id="connectSendTitle">Connect your inbox to send</h2>
+      <p class="modal-desc">Replies and Smart Pitches send from your real address (up to 50/day per inbox). Connect once and you're set.</p>
+
+      <div class="provider-grid">
+        <button type="button" class="provider-btn selected" data-provider="gmail" id="pickGmailBtn">
+          <span class="p-badge p-gmail">G</span>
+          <span><strong>Gmail</strong><small>Google Workspace</small></span>
+        </button>
+        <button type="button" class="provider-btn" data-provider="outlook" id="pickOutlookBtn">
+          <span class="p-badge p-outlook">O</span>
+          <span><strong>Outlook</strong><small>Microsoft 365</small></span>
+        </button>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="connectEmailInput">Email address</label>
+        <input type="email" id="connectEmailInput" class="text-input" value="johnathan@austinshine.com" />
+      </div>
+
+      <label class="check-row" for="simpleAgreementCheck">
+        <input type="checkbox" id="simpleAgreementCheck" />
+        <span>I authorize Zenvobird to send replies I approve from this connected inbox.</span>
+      </label>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close-modal="connectSendModal">Not now</button>
+        <button type="button" class="btn btn-primary" id="confirmConnectAndSendBtn" disabled>Connect &amp; send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Connect Private Site Login (Honest Receipt Action) -->
+  <div class="modal-backdrop" id="connectSiteModal" role="dialog" aria-modal="true" aria-labelledby="connectSiteTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-top">
+        <span class="modal-kicker">Saved site login</span>
+        <button type="button" class="icon-btn" data-close-modal="connectSiteModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="connectSiteTitle">Connect this private page</h2>
+      <p class="modal-desc" id="connectSiteDesc">This group requires a sign-in to read posts. Sign in once in a private window — Zenvobird keeps only your session cookies so future checks work automatically.</p>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close-modal="connectSiteModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmConnectSiteBtn">Complete sign-in &amp; check now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Compose -->
+  <div class="modal-backdrop" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-top">
+        <span class="modal-kicker">New message</span>
+        <button type="button" class="icon-btn" data-close-modal="composeModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="composeTitle">Write a message</h2>
+
+      <div class="inbox-notice" id="composeInboxCallout" hidden>
+        <span>Connect Gmail or Outlook first to send.</span>
+        <button type="button" class="quiet-link-primary" id="composeConnectBtn">Connect inbox</button>
+      </div>
+
+      <form id="composeForm" class="form-stack">
+        <div class="form-field">
+          <label class="field-label" for="composeTo">To</label>
+          <input type="email" id="composeTo" class="text-input" placeholder="lead@example.com" required />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="composeSubject">Subject</label>
+          <input type="text" id="composeSubject" class="text-input" placeholder="Quick quote for your request" required />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="composeBody">Message</label>
+          <textarea id="composeBody" class="text-input text-area" rows="4" placeholder="Hi there — happy to help with..." required></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="composeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Search + Starter Page Finder ("Suggest pages for me") -->
+  <div class="modal-backdrop" id="addSearchModal" role="dialog" aria-modal="true" aria-labelledby="addSearchTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-top">
+        <span class="modal-kicker">Add search</span>
+        <button type="button" class="icon-btn" data-close-modal="addSearchModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="addSearchTitle">What should Zenvobird watch?</h2>
+      <p class="modal-desc" id="addSearchPlanNote">Runs automatically every 24 hours on Starter.</p>
+
+      <div class="underline-tabs modal-tabs" role="tablist">
+        <button type="button" class="u-tab active" data-add-mode="manual" id="tabAddManual">Paste a link</button>
+        <button type="button" class="u-tab" data-add-mode="starter" id="tabAddStarter">Suggest starter pages</button>
+      </div>
+
+      <!-- Mode A: Paste Link -->
+      <form id="addSearchForm" class="form-stack">
+        <div class="form-field">
+          <label class="field-label" for="newSearchType">How to watch</label>
+          <select id="newSearchType" class="text-input">
+            <option value="leads">Find leads (catch people asking for your service)</option>
+            <option value="competitors">Monitor competitor (prices, promos, hours &amp; reviews)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="newSearchName">Name</label>
+          <input type="text" id="newSearchName" class="text-input" placeholder="e.g. South Austin Car Owners or Rival Detailers" required />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="newSearchUrl">Website or group link</label>
+          <input type="text" id="newSearchUrl" class="text-input" placeholder="e.g. reddit.com/r/Austin or rivaldetailing.com" required />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="newSearchRule">What to look for</label>
+          <input type="text" id="newSearchRule" class="text-input" placeholder="e.g. Anyone asking for interior detail, or price drop below $180" required />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="addSearchModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add &amp; check now</button>
+        </div>
+      </form>
+
+      <!-- Mode B: AI Starter Pages (Agent Starter Pages) -->
+      <div id="starterFinderWrap" class="form-stack" hidden>
+        <p class="field-hint">Not sure which links to watch? Verified pages matched to <strong id="starterAreaLabel">Austin, TX</strong>:</p>
+        <div class="starter-list" id="starterList"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary" data-close-modal="addSearchModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: What Changed -->
+  <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="auditTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-top">
+        <span class="modal-kicker">Redesign summary</span>
+        <button type="button" class="icon-btn" data-close-modal="auditModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="auditTitle">Full Zenvobird power, zero bloat</h2>
+      <ul class="audit-list">
+        <li><strong>Authentic Zenvobird brand</strong> &mdash; Fraunces serif + Inter typography, royal navy &amp; electric blue palette, exact Starter/Growth/Pro plans.</li>
+        <li><strong>One focused decision on Today</strong> &mdash; review lead, expand screenshot proof &amp; Won/Lost status on demand, tap Send in 30 seconds.</li>
+        <li><strong>All real features preserved in 4 screens</strong> &mdash; Lead Inbox + proof links + CSV, Smart Pitch, Auto Post, Review Replies, Follow-ups, Competitor Price Watch, Honest Receipts, Saved Logins, Own-Site Watch &amp; Ways to Improve, Starter Pages, Prompt Coach, Monday Market Brief, Question of the Day, SMS/Digest alerts, and Real-Person Support.</li>
+        <li><strong>Zero broken routes or blocking walls</strong> &mdash; no crashing Alerts/Business/Competitors pages, no mouse-signature waiver blocking Messages, no 18-step tour, no floating widgets covering controls.</li>
+      </ul>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close-modal="auditModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER: Monday Market Brief & Smart Brief -->
+  <div class="drawer-backdrop" id="briefDrawerBackdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="briefDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="briefDrawerTitle">Monday market brief</h2>
+          <p class="drawer-sub" id="briefDrawerSub">Weekly rollup for Austin, TX</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeBriefDrawerBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="briefDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- SLIDE-OVER: Ask Zenvobird (3 free trial questions, zero overlap) -->
+  <div class="drawer-backdrop" id="askDrawerBackdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="askDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="askDrawerTitle">Ask Zenvobird</h2>
+          <p class="drawer-sub" id="askDrawerQuota">3 free questions left on trial</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeAskDrawerBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ask-thread" id="askThread"></div>
+      <div class="ask-suggestions" id="askSuggestions">
+        <button type="button" class="preset-chip" data-q="Who should I reply to first today?">Who should I reply to first?</button>
+        <button type="button" class="preset-chip" data-q="Did any competitor lower their prices?">Did any competitor drop prices?</button>
+        <button type="button" class="preset-chip" data-q="How is my website health looking?">How is my website looking?</button>
+      </div>
+      <form class="ask-composer" id="askForm">
+        <input type="text" id="askInput" class="text-input" placeholder="Ask about your leads, competitors, or site…" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm" id="askSubmitBtn">Ask</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- SLIDE-OVER: Search Details (Price Proof + Honest Receipts + Prompt Coach) -->
+  <div class="drawer-backdrop" id="searchDrawerBackdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="searchDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="searchDrawerTitle">Search details</h2>
+          <p class="drawer-sub" id="searchDrawerSub"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeSearchDrawerBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="searchDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Non-blocking Toast Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
