@@ -1547,9 +1547,9 @@ a { color: inherit; text-decoration: none; }
   .focus-stage { margin-top: 4px; }
   .focus-card { padding: 22px 18px; }
   .lead-quote { font-size: 16.5px; }
-  .underline-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; gap: 16px; }
+  .underline-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; gap: 12px; }
   .underline-tabs::-webkit-scrollbar { display: none; }
-  .u-tab { white-space: nowrap; flex-shrink: 0; }
+  .u-tab { white-space: nowrap; flex-shrink: 0; font-size: 13px; gap: 4px; }
   .form-grid-2, .provider-grid, .site-health-grid { grid-template-columns: 1fr; }
   .mobile-nav { display: grid; }
   .toast-region { bottom: 78px; left: 16px; right: 16px; align-items: center; }
