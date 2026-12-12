@@ -22,6 +22,7 @@
   --zb-muted: #6B6E76;
   --zb-accent: #0878F9;
   --zb-accent-hover: #0663D0;
+  --zb-link: #0878F9;
   --zb-accent-soft: #EEF5FF;
   --zb-ok: #16A34A;
   --zb-ok-soft: #EAF8EF;
@@ -44,9 +45,10 @@ html[data-theme="dark"] {
   --zb-ink: #F1F2F4;
   --zb-ink-soft: #D3D6DF;
   --zb-muted: #9498A4;
-  --zb-accent: #4B9BFF;
-  --zb-accent-hover: #6AAEFF;
-  --zb-accent-soft: rgba(75, 155, 255, 0.14);
+  --zb-accent: #0878F9;
+  --zb-accent-hover: #0663D0;
+  --zb-link: #5CA4FF;
+  --zb-accent-soft: rgba(8, 120, 249, 0.16);
   --zb-ok: #34D399;
   --zb-ok-soft: rgba(52, 211, 153, 0.14);
   --zb-warn: #FBBF24;
@@ -78,7 +80,7 @@ button, input, select, textarea {
 }
 
 a {
-  color: var(--zb-accent);
+  color: var(--zb-link);
   text-decoration: none;
 }
 
@@ -187,7 +189,7 @@ h3 {
 
 .zb-sidenav button.on {
   background: var(--zb-accent-soft);
-  color: var(--zb-accent);
+  color: var(--zb-link);
   font-weight: 600;
 }
 
