@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F7F6F3" id="themeColorMeta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 88'%3E%3Cpath fill='%230878F9' d='M5 36C25 51 40 38 49 20C59 0 87 1 98 22L117 29L99 35C98 65 72 82 42 77C21 73 9 57 5 36Z'/%3E%3Cpath fill='%23fff' d='M14 55C40 76 76 65 98 34C91 67 66 85 39 78C27 75 19 65 14 55Z'/%3E%3Ccircle cx='83' cy='19' r='4' fill='%230B3275'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -46,7 +46,7 @@
             <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
             <span data-i18n="nav_searches">Searches</span>
           </span>
-          <span class="nav-dot-warn" id="badgeSearchWarn" title="1 search needs your login" hidden></span>
+          <span class="nav-dot-warn" id="badgeSearchWarn" title="Login needed" hidden></span>
         </button>
 
         <button type="button" class="nav-item" data-view="settings" id="navSettings">
@@ -72,13 +72,12 @@
             <span class="brand-name-sm">Zenvobird</span>
           </a>
 
-          <div class="status-line" id="statusCluster">
+          <div class="status-line" id="statusCluster" title="Checked 8m ago · Next check 9:00 AM">
             <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-            <span class="status-text" id="topStatusText">Checked 8m ago</span>
-            <span class="status-sep" aria-hidden="true">&middot;</span>
-            <span class="status-next" id="topNextText">Next check at 9:00 AM</span>
-            <span class="status-sep" aria-hidden="true">&middot;</span>
-            <button type="button" class="status-action" id="checkNowBtn">Check now</button>
+            <span class="status-time" id="topStatusText">9:00 AM</span>
+            <button type="button" class="icon-btn icon-btn-sm" id="checkNowBtn" aria-label="Check now" title="Check now">
+              <svg class="check-spin-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
           </div>
         </div>
 
@@ -156,12 +155,12 @@
 
       <!-- Main Viewport -->
       <main class="page-main" id="pageMain">
-        <!-- SCREEN 1: TODAY (Single-Focus Decision Flow + Quiet Progressive Whispers) -->
+        <!-- SCREEN 1: TODAY (Single-Focus Decision Flow + Quiet Icon Whispers) -->
         <section class="view-section active" id="view-today" aria-labelledby="todayHeading">
           <div class="focus-stage">
             <div class="focus-header">
-              <h1 class="focus-title" id="todayHeading">5 people near Austin need <em>detailing today</em></h1>
-              <p class="focus-subtitle" id="todaySubtitle">Review and tap Send &mdash; takes 30 seconds.</p>
+              <h1 class="focus-title" id="todayHeading">5 leads near Austin today</h1>
+              <p class="focus-subtitle" id="todaySubtitle" hidden></p>
             </div>
 
             <!-- Single Active Lead / Pitch / Review / Follow-Up Focus Card -->
@@ -169,52 +168,51 @@
 
             <!-- Organic Auto-Send Offer (only after user sends 2+ replies) -->
             <div class="quiet-offer" id="todayAutoSendPrompt" hidden>
-              <span>You've sent <strong id="approvedCountInline">2</strong> replies. Let Zenvobird send strong matches automatically?</span>
+              <span><strong id="approvedCountInline">2</strong> sent. Auto-send strong matches?</span>
               <div class="quiet-offer-actions">
-                <button type="button" class="quiet-link-primary" id="todayEnableAutoSendBtn">Turn on auto-send</button>
+                <button type="button" class="quiet-link-primary" id="todayEnableAutoSendBtn">Turn on</button>
                 <button type="button" class="quiet-link" id="todayDismissAutoSendBtn">Not yet</button>
               </div>
             </div>
 
-            <!-- Calm Whispers Underneath (Zero 2-column clutter, full real features accessible in 1 click) -->
+            <!-- Calm Whispers Underneath -->
             <div class="whisper-stack">
               <button type="button" class="whisper-row" id="competitorWhisperBtn">
-                <span class="whisper-dot whisper-dot-warn" aria-hidden="true"></span>
-                <span class="whisper-text" id="competitorWhisperText">1 competitor price drop &middot; Capital Auto Spa Full Detail $220 &rarr; $195</span>
+                <svg class="whisper-ico whisper-ico-warn" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                <span class="whisper-text" id="competitorWhisperText">Capital Auto Spa &middot; $220 &rarr; $195</span>
                 <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
               </button>
 
               <div class="whisper-qday-wrap" id="qdayWhisperWrap">
                 <button type="button" class="whisper-row" id="qdayToggleBtn" aria-expanded="false">
-                  <span class="whisper-dot whisper-dot-blue" aria-hidden="true"></span>
-                  <span class="whisper-text" id="qdayWhisperText"><strong>Question of the day</strong> &middot; Do you offer weekend ceramic coating appointments?</span>
+                  <svg class="whisper-ico whisper-ico-blue" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span class="whisper-text" id="qdayWhisperText">Do you offer weekend ceramic coatings?</span>
                   <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
                 </button>
                 <form class="qday-inline-form" id="qdayInlineForm" hidden>
-                  <input type="text" id="qdayAnswerInput" class="text-input" placeholder="Short answer (Zenvobird remembers this for future replies)…" required />
+                  <input type="text" id="qdayAnswerInput" class="text-input" placeholder="Short answer…" required />
                   <div class="qday-inline-actions">
-                    <button type="submit" class="btn btn-primary btn-sm">Save to memory</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
                     <button type="button" class="btn btn-ghost btn-sm" id="qdaySkipBtn">Dismiss</button>
                   </div>
                 </form>
               </div>
 
               <button type="button" class="whisper-row" id="mondayBriefWhisperBtn">
-                <span class="whisper-dot whisper-dot-ok" aria-hidden="true"></span>
-                <span class="whisper-text" id="briefWhisperText"><strong>Your brief</strong> &middot; 14 local asks this week &middot; SUV interiors trending up</span>
+                <svg class="whisper-ico whisper-ico-ok" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span class="whisper-text" id="briefWhisperText">Weekly brief &middot; 14 asks &middot; SUVs trending</span>
                 <span class="whisper-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
           </div>
         </section>
 
-        <!-- SCREEN 2: MESSAGES (Unified Approval Queue: Replies, Smart Pitch, Reviews, Follow-ups + Auto Post) -->
+        <!-- SCREEN 2: MESSAGES -->
         <section class="view-section" id="view-messages" aria-labelledby="messagesHeading" hidden>
           <div class="editorial-col">
             <div class="section-header">
               <div>
                 <h1 class="section-h1" id="messagesHeading">Messages</h1>
-                <p class="section-sub">Lead replies, Smart Pitch, review responses, follow-ups, and Auto Post in one queue.</p>
               </div>
               <div class="section-actions">
                 <label class="inline-toggle" for="autoSendToggle">
@@ -222,8 +220,13 @@
                   <input type="checkbox" id="autoSendToggle" class="sr-only" />
                   <span class="toggle-track" aria-hidden="true"></span>
                 </label>
-                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
-                <button type="button" class="btn btn-primary btn-sm" id="openComposeBtn">Compose</button>
+                <button type="button" class="icon-btn" id="exportCsvBtn" aria-label="Export CSV" title="Export CSV">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="openComposeBtn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>Compose</span>
+                </button>
               </div>
             </div>
 
@@ -243,18 +246,12 @@
                 </button>
               </div>
 
-              <select id="channelFilterSelect" class="minimal-select" aria-label="Filter by channel">
-                <option value="all">All channels</option>
-                <option value="Email">Email &amp; Smart Pitch</option>
-                <option value="Facebook">Facebook</option>
-                <option value="Nextdoor">Nextdoor</option>
-                <option value="Reddit">Reddit</option>
-                <option value="Google">Google Reviews</option>
-              </select>
+              <!-- Platform Icon Filter Strip (Icons instead of words!) -->
+              <div class="platform-filter-bar" id="channelFilterBar" role="group" aria-label="Filter by platform"></div>
             </div>
 
             <div class="quiet-offer" id="messagesAutoSendPrompt" hidden>
-              <span>These drafts fit your voice. Turn on auto-send for strong matches?</span>
+              <span>Auto-send strong matches automatically?</span>
               <div class="quiet-offer-actions">
                 <button type="button" class="quiet-link-primary" id="msgEnableAutoSendBtn">Turn on</button>
                 <button type="button" class="quiet-link" id="msgDismissAutoSendBtn">Not yet</button>
@@ -265,17 +262,23 @@
           </div>
         </section>
 
-        <!-- SCREEN 3: SEARCHES (Lead Sources + Competitors + Own Website & Ways to Improve) -->
+        <!-- SCREEN 3: SEARCHES -->
         <section class="view-section" id="view-searches" aria-labelledby="searchesHeading" hidden>
           <div class="editorial-col">
             <div class="section-header">
               <div>
                 <h1 class="section-h1" id="searchesHeading">Searches</h1>
-                <p class="section-sub" id="searchesCadenceSub">6 of 100 searches active &middot; Checked every 24 hours on Starter.</p>
+                <p class="section-sub" id="searchesCadenceSub">7 / 100 &middot; 24h</p>
               </div>
               <div class="section-actions">
-                <button type="button" class="btn btn-secondary btn-sm" id="openStarterPagesBtn">Suggest pages</button>
-                <button type="button" class="btn btn-primary btn-sm" id="searchesAddBtn">Add search</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="openStarterPagesBtn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                  <span>Suggest</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="searchesAddBtn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Add</span>
+                </button>
               </div>
             </div>
 
@@ -285,13 +288,13 @@
                   All <span class="u-count" id="countSearchAll">7</span>
                 </button>
                 <button type="button" class="u-tab" data-search-tab="leads" role="tab" aria-selected="false">
-                  Lead sources <span class="u-count" id="countSearchLeads">4</span>
+                  Leads <span class="u-count" id="countSearchLeads">4</span>
                 </button>
                 <button type="button" class="u-tab" data-search-tab="competitors" role="tab" aria-selected="false">
                   Competitors <span class="u-count" id="countSearchComp">3</span>
                 </button>
                 <button type="button" class="u-tab" data-search-tab="mysite" role="tab" aria-selected="false">
-                  My website
+                  My site
                 </button>
               </div>
 
@@ -308,7 +311,6 @@
             <div class="section-header">
               <div>
                 <h1 class="section-h1" id="settingsHeading">Settings</h1>
-                <p class="section-sub">Business profile, connected accounts, alerts, plan speed, and support.</p>
               </div>
             </div>
 
@@ -613,13 +615,17 @@
       <p class="modal-desc">Replies and Smart Pitches send from your real address (up to 50/day per inbox). Connect once and you're set.</p>
 
       <div class="provider-grid">
-        <button type="button" class="provider-btn selected" data-provider="gmail" id="pickGmailBtn">
-          <span class="p-badge p-gmail">G</span>
-          <span><strong>Gmail</strong><small>Google Workspace</small></span>
+        <button type="button" class="provider-btn selected" data-provider="gmail" id="pickGmailBtn" aria-label="Gmail">
+          <span class="plat-ico-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#EA4335" fill-opacity="0.12"/><path d="M4 7.5L12 13L20 7.5" stroke="#EA4335" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#EA4335" stroke-width="1.8"/></svg>
+          </span>
+          <span><strong>Gmail</strong></span>
         </button>
-        <button type="button" class="provider-btn" data-provider="outlook" id="pickOutlookBtn">
-          <span class="p-badge p-outlook">O</span>
-          <span><strong>Outlook</strong><small>Microsoft 365</small></span>
+        <button type="button" class="provider-btn" data-provider="outlook" id="pickOutlookBtn" aria-label="Outlook">
+          <span class="plat-ico-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0078D4" fill-opacity="0.12"/><path d="M4 7.5L12 13L20 7.5" stroke="#0078D4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#0078D4" stroke-width="1.8"/></svg>
+          </span>
+          <span><strong>Outlook</strong></span>
         </button>
       </div>
 

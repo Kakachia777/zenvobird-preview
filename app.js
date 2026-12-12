@@ -11,13 +11,50 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "zenvobird_focus_state_v3";
+  const STORAGE_KEY = "zenvobird_focus_state_v4";
 
   const PLANS = {
-    "24h": { id: "24h", name: "Starter", price: 20, hours: 24, nextText: "Next check at 9:00 AM" },
-    "12h": { id: "12h", name: "Growth",  price: 30, hours: 12, nextText: "Next check at 6:00 PM" },
-    "6h":  { id: "6h",  name: "Pro",     price: 40, hours: 6,  nextText: "Next check in 3 hours" }
+    "24h": { id: "24h", name: "Starter", price: 20, hours: 24, nextText: "Next check 9:00 AM", shortTime: "9:00 AM" },
+    "12h": { id: "12h", name: "Growth",  price: 30, hours: 12, nextText: "Next check 6:00 PM", shortTime: "6:00 PM" },
+    "6h":  { id: "6h",  name: "Pro",     price: 40, hours: 6,  nextText: "Next check in 3h",   shortTime: "In 3h" }
   };
+
+  function platformIcon(name, size) {
+    const s = size || 16;
+    const key = String(name || "web").toLowerCase();
+    if (key.includes("facebook") || key === "fb") {
+      return `<span class="plat-ico" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><circle cx="12" cy="12" r="10.5" fill="#1877F2"/><path d="M15.2 12.6l.4-2.6h-2.5V8.3c0-.7.35-1.4 1.48-1.4h1.14V4.7s-1.04-.18-2.03-.18c-2.07 0-3.42 1.25-3.42 3.52V10H8v2.6h2.27V19h2.83v-6.4h2.1z" fill="#fff"/></svg></span>`;
+    }
+    if (key.includes("nextdoor")) {
+      return `<span class="plat-ico" title="Nextdoor" aria-label="Nextdoor"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><circle cx="12" cy="12" r="10.5" fill="#00B246"/><path d="M12 6.6L6.8 11h1.5v5.4h2.8v-3.2h1.8v3.2h2.8V11h1.5L12 6.6z" fill="#fff"/></svg></span>`;
+    }
+    if (key.includes("reddit")) {
+      return `<span class="plat-ico" title="Reddit" aria-label="Reddit"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><circle cx="12" cy="12" r="10.5" fill="#FF4500"/><circle cx="15.8" cy="7.2" r="1.2" fill="#fff"/><path d="M12.3 9.5l.8-2.6 2.2.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="13.8" rx="5.2" ry="3.5" fill="#fff"/><circle cx="10.2" cy="13.4" r="0.9" fill="#FF4500"/><circle cx="13.8" cy="13.4" r="0.9" fill="#FF4500"/><path d="M10.3 15.4c.55.45 1.15.65 1.7.65s1.15-.2 1.7-.65" stroke="#FF4500" stroke-width="1.1" stroke-linecap="round"/></svg></span>`;
+    }
+    if (key.includes("outlook")) {
+      return `<span class="plat-ico" title="Outlook" aria-label="Outlook"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0078D4" fill-opacity="0.14"/><path d="M4 7.5L12 13L20 7.5" stroke="#0078D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#0078D4" stroke-width="1.7"/></svg></span>`;
+    }
+    if (key.includes("gmail") || key.includes("email") || key.includes("mail")) {
+      return `<span class="plat-ico" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#EA4335" fill-opacity="0.13"/><path d="M4 7.5L12 13L20 7.5" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#EA4335" stroke-width="1.7"/></svg></span>`;
+    }
+    if (key.includes("google")) {
+      return `<span class="plat-ico" title="Google" aria-label="Google"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><path d="M21.35 11.1h-9.18v2.92h5.27c-.23 1.47-1.66 4.3-5.27 4.3-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.8 0 3.01.77 3.7 1.43l2.52-2.43C16.77 4.1 14.68 3.2 12.17 3.2 7.2 3.2 3.2 7.2 3.2 12.17s4 8.97 8.97 8.97c5.18 0 8.62-3.64 8.62-8.77 0-.59-.06-1.04-.14-1.27z" fill="#4285F4"/></svg></span>`;
+    }
+    if (key.includes("yelp")) {
+      return `<span class="plat-ico" title="Yelp" aria-label="Yelp"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none"><circle cx="12" cy="12" r="10.5" fill="#D32323"/><path d="M12 6.8l1.4 3.6 3.8.3-2.9 2.5.9 3.7L12 15l-3.2 1.9.9-3.7-2.9-2.5 3.8-.3L12 6.8z" fill="#fff"/></svg></span>`;
+    }
+    return `<span class="plat-ico" title="Website" aria-label="Website"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 3.6 9A14 14 0 0 1 12 21a14 14 0 0 1-3.6-9A14 14 0 0 1 12 3z"/></svg></span>`;
+  }
+
+  function detectPlatformFromUrl(url, type) {
+    const u = String(url || "").toLowerCase();
+    if (u.includes("facebook.com")) return "Facebook";
+    if (u.includes("nextdoor.com")) return "Nextdoor";
+    if (u.includes("reddit.com")) return "Reddit";
+    if (u.includes("google.com")) return "Google";
+    if (u.includes("yelp.com")) return "Yelp";
+    return type === "competitors" ? "web" : "web";
+  }
 
   const I18N = {
     en: { nav_today: "Today", nav_messages: "Messages", nav_searches: "Searches", nav_settings: "Settings" },
@@ -637,10 +674,10 @@
     const hasLoginReceipt = state.searches.some((s) => s.receipt === "LOGIN_REQUIRED");
     $("badgeSearchWarn").hidden = !hasLoginReceipt;
 
-    $("topStatusText").textContent = state.lastCheckedText;
-    $("topNextText").textContent = plan.nextText;
+    $("topStatusText").textContent = plan.shortTime;
+    $("statusCluster").title = `${state.lastCheckedText} · ${plan.nextText}`;
     $("menuBizName").textContent = state.business.name;
-    $("menuPlanMeta").textContent = `${plan.name} · $${plan.price}/mo · Every ${plan.hours}h`;
+    $("menuPlanMeta").textContent = `${plan.name} · $${plan.price}/mo · ${plan.hours}h`;
     $("askQuotaPill").textContent = state.askRemaining > 0 ? `${state.askRemaining} free` : "Upgrade";
 
     const av = $("headerAvatar");
@@ -709,20 +746,24 @@
     const slot = $("focusCardSlot");
 
     if (queue.length > 0) {
-      const noun = queue.length === 1 ? "item" : "items";
-      heading.innerHTML = `${queue.length} ${queue.length === 1 ? "person" : "people"} near ${esc(state.business.city)} waiting for <em>${esc(state.business.shortService)} today</em>`;
-      sub.textContent = `Review and tap Send — takes 30 seconds (${queue.length} ${noun} ready).`;
+      heading.textContent = `${queue.length} ${queue.length === 1 ? "lead" : "leads"} near ${state.business.city} today`;
+      sub.hidden = true;
 
       const lead = queue[state.focusIndex];
+      const shortKind = lead.kind === "Lead Reply" ? "Reply" : lead.kind === "Google Review" ? "Review" : lead.kind === "Smart Pitch" ? "Pitch" : (lead.kind || "Reply");
       slot.innerHTML = `
         <article class="focus-card" id="activeFocusCard" data-lead-id="${esc(lead.id)}">
           <div class="lead-meta-row">
             <div class="lead-person">
               <span class="lead-avatar">${esc(lead.initials || initialsOf(lead.name))}</span>
-              <span class="lead-byline"><strong>${esc(lead.name)}</strong> &middot; ${esc(lead.channel)} &middot; ${esc(lead.time)}</span>
+              <span class="lead-byline">
+                <strong>${esc(lead.name)}</strong>
+                ${platformIcon(lead.channel, 16)}
+                <span class="meta-time">${esc(lead.time.replace(" ago", ""))}</span>
+              </span>
             </div>
             <div class="lead-right-tags">
-              <span class="${kindClass(lead.kind)}">${esc(lead.kind || "Lead Reply")}</span>
+              <span class="${kindClass(lead.kind)}">${esc(shortKind)}</span>
               <select class="status-mini-select" id="focusPipelineSelect" aria-label="Lead status">
                 ${["New", "Contacted", "Won", "Lost"].map((st) => `<option value="${st}" ${lead.pipeline === st ? "selected" : ""}>${st}</option>`).join("")}
               </select>
@@ -733,36 +774,42 @@
 
           <div class="proof-toggle-row">
             <button type="button" class="proof-toggle-btn" id="toggleProofBtn" aria-expanded="${String(!!state.proofExpanded)}">
-              <span>${state.proofExpanded ? "Hide screenshot proof" : "View screenshot proof & source"}</span>
-              <span aria-hidden="true">${state.proofExpanded ? "↑" : "↗"}</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+              <span>${state.proofExpanded ? "Hide proof" : "Proof"}</span>
+            </button>
+            <button type="button" class="proof-toggle-btn" id="quickShareProofBtn" aria-label="Copy proof link" title="Copy proof link">
+              <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </button>
           </div>
 
           <div class="proof-panel" id="focusProofPanel" ${state.proofExpanded ? "" : "hidden"}>
             <div class="proof-shot-head">
-              <span class="proof-shot-badge">&#10003; Screenshot captured</span>
-              <span>${esc(lead.time)} &middot; ${esc(lead.channel)}</span>
+              <span class="proof-shot-badge">&#10003; Captured</span>
+              <span class="lead-byline">${platformIcon(lead.channel, 14)} <span>${esc(lead.time)}</span></span>
             </div>
             <div class="proof-shot-frame">
-              <strong>Original post capture:</strong> &ldquo;${esc(lead.quote)}&rdquo;
-              <div style="margin-top:6px;font-size:12px;color:var(--ink-muted)">Caught because: ${esc(lead.caughtBecause || "Matched your active search")}</div>
+              &ldquo;${esc(lead.quote)}&rdquo;
+              <div style="margin-top:6px;font-size:12px;color:var(--ink-muted)">${esc(lead.caughtBecause || "Matched active search")}</div>
             </div>
             <div class="proof-shot-foot">
-              <span>Source: ${esc(lead.sourceUrl || "Verified community post")}</span>
+              <span>${esc(lead.sourceUrl || "Verified source")}</span>
               <span class="proof-shot-actions">
-                <button type="button" class="quiet-link-primary" id="copyProofLinkBtn">Copy share link</button>
+                <button type="button" class="quiet-link-primary" id="copyProofLinkBtn">Copy link</button>
               </span>
             </div>
           </div>
 
           <div class="card-hairline"></div>
 
-          <label class="reply-label" for="focusReplyInput">Your reply (click to edit)</label>
+          <label class="reply-label" for="focusReplyInput">Reply</label>
           <textarea id="focusReplyInput" class="reply-editable" rows="2">${esc(lead.draft)}</textarea>
 
           <div class="focus-actions">
             <div class="focus-actions-left">
-              <button type="button" class="btn btn-primary" id="focusSendBtn">${lead.kind === "Smart Pitch" ? "Send pitch" : "Send reply"}</button>
+              <button type="button" class="btn btn-primary" id="focusSendBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>Send</span>
+              </button>
               <button type="button" class="btn btn-ghost" id="focusSkipBtn">Skip</button>
             </div>
 
@@ -770,7 +817,7 @@
               <button type="button" class="step-arrow" id="focusPrevBtn" ${state.focusIndex === 0 ? "disabled" : ""} aria-label="Previous">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
-              <span>${state.focusIndex + 1} of ${queue.length}</span>
+              <span>${state.focusIndex + 1} / ${queue.length}</span>
               <button type="button" class="step-arrow" id="focusNextBtn" ${state.focusIndex >= queue.length - 1 ? "disabled" : ""} aria-label="Next">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -790,7 +837,7 @@
       $("focusPipelineSelect").addEventListener("change", (e) => {
         lead.pipeline = e.target.value;
         saveState();
-        showToast(`${lead.name} marked as ${lead.pipeline}`);
+        showToast(`${lead.name} · ${lead.pipeline}`);
       });
 
       $("toggleProofBtn").addEventListener("click", () => {
@@ -798,11 +845,13 @@
         renderToday();
       });
 
-      $("copyProofLinkBtn")?.addEventListener("click", () => {
+      const copyProof = () => {
         const shareUrl = `https://app.zenvobird.com/share/${lead.shareToken || "proof"}`;
         navigator.clipboard?.writeText(shareUrl).catch(() => {});
-        showToast(`Copied proof link (${lead.shareToken})`);
-      });
+        showToast("Proof link copied");
+      };
+      $("quickShareProofBtn")?.addEventListener("click", copyProof);
+      $("copyProofLinkBtn")?.addEventListener("click", copyProof);
 
       $("focusSendBtn").addEventListener("click", () => handleSendLead(lead.id, true));
       $("focusSkipBtn").addEventListener("click", () => handleSkipLead(lead.id, true));
@@ -823,19 +872,20 @@
         }
       });
     } else {
-      heading.innerHTML = `You're all caught up in <em>${esc(state.business.city)}</em>`;
-      sub.textContent = `${plan.nextText} · ${sentCount} ${sentCount === 1 ? "reply" : "replies"} sent so far.`;
+      heading.textContent = `All caught up in ${state.business.city}`;
+      sub.hidden = false;
+      sub.textContent = `${plan.nextText} · ${sentCount} sent`;
 
       slot.innerHTML = `
         <div class="caught-up-card">
           <div class="caught-up-check" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h2>Nothing left waiting for your OK</h2>
-          <p>Zenvobird keeps watching your searches${state.autoSend ? " and auto-sending strong matches" : ""} and texts you as soon as someone new asks.</p>
+          <h2>Nothing waiting</h2>
+          <p>We'll watch your searches and let you know as soon as someone asks.</p>
           <div class="caught-up-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="caughtUpCheckBtn">Check for new leads now</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="caughtUpSentBtn">View sent messages</button>
+            <button type="button" class="btn btn-primary btn-sm" id="caughtUpCheckBtn">Check now</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="caughtUpSentBtn">Sent (${sentCount})</button>
           </div>
         </div>
       `;
@@ -853,20 +903,19 @@
     $("todayAutoSendPrompt").hidden = !showOffer;
     $("approvedCountInline").textContent = String(state.approvedThisSession);
 
-    // Whisper 1: Competitor move
     const compAlert = state.searches.find((s) => s.type === "competitors" && s.priceAlert) ||
                       state.searches.find((s) => s.type === "competitors");
     $("competitorWhisperBtn").hidden = !compAlert;
     if (compAlert) {
-      $("competitorWhisperText").textContent = compAlert.whisper || `${compAlert.name} · ${compAlert.summary}`;
+      $("competitorWhisperText").textContent = compAlert.beforeAfter
+        ? `${compAlert.name} · ${compAlert.beforeAfter.before} → ${compAlert.beforeAfter.after}`
+        : `${compAlert.name} · ${compAlert.summary}`;
     }
 
-    // Whisper 2: Question of the Day
     $("qdayWhisperWrap").hidden = Boolean(state.qday.dismissed || state.qday.answered);
-    $("qdayWhisperText").innerHTML = `<strong>Question of the day</strong> &middot; ${esc(state.qday.question)}`;
+    $("qdayWhisperText").textContent = state.qday.question;
 
-    // Whisper 3: Brief summary
-    $("briefWhisperText").innerHTML = `<strong>Your brief</strong> &middot; ${esc(state.mondayBrief.summary)}`;
+    $("briefWhisperText").textContent = `Weekly brief · ${state.mondayBrief.summary.split("—")[0].trim()}`;
   }
 
   function renderMessages() {
@@ -880,8 +929,28 @@
     $("countMsgSent").textContent = String(sent.length);
     $("countMsgSkipped").textContent = String(skipped.length);
     $("autoSendToggle").checked = state.autoSend;
-    $("channelFilterSelect").value = state.msgChannel;
-    $("channelFilterSelect").hidden = state.msgTab === "autopost";
+
+    // Platform Icon Filter Strip (icons instead of words!)
+    const filterBar = $("channelFilterBar");
+    filterBar.hidden = state.msgTab === "autopost";
+    const filterItems = [
+      { id: "all", label: "All", content: "All" },
+      { id: "Email", label: "Email", content: platformIcon("Email", 15) },
+      { id: "Facebook", label: "Facebook", content: platformIcon("Facebook", 15) },
+      { id: "Nextdoor", label: "Nextdoor", content: platformIcon("Nextdoor", 15) },
+      { id: "Reddit", label: "Reddit", content: platformIcon("Reddit", 15) },
+      { id: "Google", label: "Google", content: platformIcon("Google", 15) }
+    ];
+    filterBar.innerHTML = filterItems
+      .map((f) => `<button type="button" class="plat-filter-btn ${state.msgChannel === f.id ? "active" : ""}" data-plat-filter="${f.id}" aria-label="${f.label}" title="${f.label}">${f.content}</button>`)
+      .join("");
+    filterBar.querySelectorAll("[data-plat-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.msgChannel = btn.getAttribute("data-plat-filter");
+        saveState();
+        renderMessages();
+      });
+    });
 
     document.querySelectorAll("[data-msg-tab]").forEach((btn) => {
       const active = btn.getAttribute("data-msg-tab") === state.msgTab;
@@ -894,10 +963,9 @@
 
     const container = $("messagesList");
 
-    // Auto Post Tab
     if (state.msgTab === "autopost") {
       if (!state.autoPosts.length) {
-        container.innerHTML = `<div class="empty-note">No scheduled Auto Posts right now (up to 3/day per platform).</div>`;
+        container.innerHTML = `<div class="empty-note">No scheduled Auto Posts right now.</div>`;
         return;
       }
       container.innerHTML = state.autoPosts
@@ -905,20 +973,20 @@
           <article class="msg-card">
             <div class="lead-meta-row">
               <div class="lead-person">
-                <span class="lead-avatar">${esc(p.platform.slice(0, 2).toUpperCase())}</span>
-                <span class="lead-byline"><strong>${esc(p.target)}</strong> &middot; ${esc(p.platform)}</span>
+                <span class="plat-ico-wrap">${platformIcon(p.platform, 18)}</span>
+                <span class="lead-byline"><strong>${esc(p.target)}</strong></span>
               </div>
-              <span class="${p.status === "posted" ? "sent-tag" : "kind-pill"}">${esc(p.status === "posted" ? "Posted ✓" : p.schedule)}</span>
+              <span class="${p.status === "posted" ? "sent-tag" : "kind-pill"}">${esc(p.status === "posted" ? "Posted ✓" : p.schedule.replace("Scheduled · ", ""))}</span>
             </div>
-            <label class="reply-label" for="apBody-${esc(p.id)}">Original post (click to edit)</label>
+            <label class="reply-label" for="apBody-${esc(p.id)}">Post</label>
             <textarea id="apBody-${esc(p.id)}" class="reply-editable ap-ta" rows="2">${esc(p.body)}</textarea>
             ${p.status === "pending" ? `
               <div class="msg-card-actions">
                 <div class="msg-card-btns">
-                  <button type="button" class="btn btn-primary btn-sm" data-ap-post="${esc(p.id)}">Approve &amp; post now</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-ap-post="${esc(p.id)}">Post now</button>
                   <button type="button" class="btn btn-ghost btn-sm" data-ap-skip="${esc(p.id)}">Skip</button>
                 </div>
-                <span class="field-hint">Up to 3 posts/day per platform</span>
+                <span class="field-hint">Max 3/day</span>
               </div>` : ""}
           </article>
         `).join("");
@@ -938,7 +1006,7 @@
             item.status = "posted";
             saveState();
             renderMessages();
-            showToast(`Posted to ${item.target} (${item.platform})`);
+            showToast(`Posted to ${item.target}`);
           }
         });
       });
@@ -947,13 +1015,12 @@
           state.autoPosts = state.autoPosts.filter((x) => x.id !== btn.getAttribute("data-ap-skip"));
           saveState();
           renderMessages();
-          showToast("Skipped Auto Post draft");
+          showToast("Skipped");
         });
       });
       return;
     }
 
-    // Queue / Sent / Skipped tabs
     const list = state.leads.filter((l) => {
       if (l.status !== state.msgTab) return false;
       if (state.msgChannel !== "all" && l.channel !== state.msgChannel) return false;
@@ -963,9 +1030,9 @@
     if (!list.length) {
       const emptyCopy =
         state.msgTab === "queue"
-          ? "No messages waiting for your approval right now."
+          ? "Nothing waiting."
           : state.msgTab === "sent"
-          ? "No messages sent in this filter yet."
+          ? "No sent messages here."
           : "No skipped items.";
       container.innerHTML = `<div class="empty-note">${esc(emptyCopy)}</div>`;
       return;
@@ -973,27 +1040,34 @@
 
     container.innerHTML = list
       .map((l) => {
+        const shortKind = l.kind === "Lead Reply" ? "Reply" : l.kind === "Google Review" ? "Review" : l.kind === "Smart Pitch" ? "Pitch" : (l.kind || "Reply");
         if (state.msgTab === "queue") {
           return `
             <article class="msg-card">
               <div class="lead-meta-row">
                 <div class="lead-person">
                   <span class="lead-avatar">${esc(l.initials || initialsOf(l.name))}</span>
-                  <span class="lead-byline"><strong>${esc(l.name)}</strong> &middot; ${esc(l.channel)} &middot; ${esc(l.time)}</span>
+                  <span class="lead-byline">
+                    <strong>${esc(l.name)}</strong>
+                    ${platformIcon(l.channel, 16)}
+                    <span class="meta-time">${esc(l.time.replace(" ago", ""))}</span>
+                  </span>
                 </div>
-                <span class="${kindClass(l.kind)}">${esc(l.kind || "Lead Reply")}</span>
+                <span class="${kindClass(l.kind)}">${esc(shortKind)}</span>
               </div>
               <p class="msg-quote">&ldquo;${esc(l.quote)}&rdquo;</p>
               <div class="msg-draft-box">
-                <label class="reply-label" for="msgDraft-${esc(l.id)}">Reply (click to edit)</label>
+                <label class="reply-label" for="msgDraft-${esc(l.id)}">Reply</label>
                 <textarea id="msgDraft-${esc(l.id)}" class="reply-editable msg-draft-ta" rows="2">${esc(l.draft)}</textarea>
               </div>
               <div class="msg-card-actions">
                 <div class="msg-card-btns">
-                  <button type="button" class="btn btn-primary btn-sm" data-send-id="${esc(l.id)}">${l.kind === "Smart Pitch" ? "Send pitch" : "Send reply"}</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-send-id="${esc(l.id)}">Send</button>
                   <button type="button" class="btn btn-ghost btn-sm" data-skip-id="${esc(l.id)}">Skip</button>
                 </div>
-                <button type="button" class="quiet-link" data-share-proof="${esc(l.shareToken)}">Copy proof link</button>
+                <button type="button" class="icon-btn icon-btn-sm" data-share-proof="${esc(l.shareToken)}" aria-label="Copy proof link" title="Copy proof link">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </button>
               </div>
             </article>
           `;
@@ -1004,7 +1078,10 @@
               <div class="lead-meta-row">
                 <div class="lead-person">
                   <span class="lead-avatar">${esc(l.initials || initialsOf(l.name))}</span>
-                  <span class="lead-byline"><strong>${esc(l.name)}</strong> &middot; ${esc(l.channel)}</span>
+                  <span class="lead-byline">
+                    <strong>${esc(l.name)}</strong>
+                    ${platformIcon(l.channel, 16)}
+                  </span>
                 </div>
                 <div class="lead-right-tags">
                   <select class="status-mini-select" data-sent-pipeline="${esc(l.id)}" aria-label="Lead status">
@@ -1015,7 +1092,6 @@
               </div>
               <p class="msg-quote">&ldquo;${esc(l.quote)}&rdquo;</p>
               <div class="msg-draft-box">
-                <span class="reply-label">Sent message</span>
                 <p style="margin:0;font-size:14px;color:var(--ink-secondary)">${esc(l.draft)}</p>
               </div>
             </article>
@@ -1026,9 +1102,13 @@
             <div class="lead-meta-row">
               <div class="lead-person">
                 <span class="lead-avatar">${esc(l.initials || initialsOf(l.name))}</span>
-                <span class="lead-byline"><strong>${esc(l.name)}</strong> &middot; ${esc(l.channel)} &middot; ${esc(l.time)}</span>
+                <span class="lead-byline">
+                  <strong>${esc(l.name)}</strong>
+                  ${platformIcon(l.channel, 16)}
+                  <span class="meta-time">${esc(l.time.replace(" ago", ""))}</span>
+                </span>
               </div>
-              <button type="button" class="quiet-link-primary" data-restore-id="${esc(l.id)}">Move back to Waiting</button>
+              <button type="button" class="quiet-link-primary" data-restore-id="${esc(l.id)}">Restore</button>
             </div>
             <p class="msg-quote">&ldquo;${esc(l.quote)}&rdquo;</p>
           </article>
@@ -1055,7 +1135,7 @@
       btn.addEventListener("click", () => {
         const tok = btn.getAttribute("data-share-proof");
         navigator.clipboard?.writeText(`https://app.zenvobird.com/share/${tok}`).catch(() => {});
-        showToast(`Copied shareable proof link (${tok})`);
+        showToast("Proof link copied");
       });
     });
     container.querySelectorAll("[data-sent-pipeline]").forEach((sel) => {
@@ -1064,7 +1144,7 @@
         if (lead) {
           lead.pipeline = e.target.value;
           saveState();
-          showToast(`${lead.name} marked as ${lead.pipeline}`);
+          showToast(`${lead.name} · ${lead.pipeline}`);
         }
       });
     });
@@ -1075,7 +1155,7 @@
           lead.status = "queue";
           saveState();
           renderAll();
-          showToast(`Moved ${lead.name} back to Waiting`);
+          showToast(`Restored ${lead.name}`);
         }
       });
     });
@@ -1084,8 +1164,8 @@
   function renderSearches() {
     const plan = PLANS[state.plan] || PLANS["24h"];
     const activeTotal = state.searches.filter((s) => s.active).length;
-    $("searchesCadenceSub").textContent = `${activeTotal} of 100 searches active · Checked every ${plan.hours} hours on ${plan.name}.`;
-    $("addSearchPlanNote").textContent = `Runs automatically every ${plan.hours} hours on ${plan.name} (up to 100 searches included).`;
+    $("searchesCadenceSub").textContent = `${activeTotal} / 100 · ${plan.hours}h`;
+    $("addSearchPlanNote").textContent = `Every ${plan.hours}h on ${plan.name}`;
 
     const leadsCount = state.searches.filter((s) => s.type === "leads").length;
     const compCount = state.searches.filter((s) => s.type === "competitors").length;
@@ -1102,31 +1182,29 @@
     $("searchFilterInput").hidden = state.searchTab === "mysite";
     const slot = $("searchesContentSlot");
 
-    // Tab: My Website (Own-site monitoring + Form watch + Ways to improve)
     if (state.searchTab === "mysite") {
       const h = state.siteHealth;
       slot.innerHTML = `
         <div class="site-health-grid">
           <div class="health-tile">
-            <div class="health-tile-label">Website status</div>
+            <div class="health-tile-label">Website</div>
             <div class="health-tile-val"><span class="status-dot"></span>${esc(h.status)}</div>
             <div class="health-tile-sub">${esc(state.business.website)}</div>
           </div>
           <div class="health-tile">
-            <div class="health-tile-label">Lead contact form</div>
+            <div class="health-tile-label">Contact form</div>
             <div class="health-tile-val"><span class="status-dot"></span>${esc(h.formStatus)}</div>
             <div class="health-tile-sub">${esc(h.lastVerified)}</div>
           </div>
           <div class="health-tile">
-            <div class="health-tile-label">Competitor benchmark</div>
-            <div class="health-tile-val">${compCount} local rivals watched</div>
-            <div class="health-tile-sub">${h.improvements.length} quick wins found</div>
+            <div class="health-tile-label">Rivals</div>
+            <div class="health-tile-val">${compCount} watched</div>
+            <div class="health-tile-sub">${h.improvements.length} quick wins</div>
           </div>
         </div>
 
         <div class="surface-card">
-          <div class="group-label">Ways to improve ${esc(state.business.website)}</div>
-          <p class="field-hint">Practical changes based on what local customers are asking for and what nearby competitors show.</p>
+          <div class="group-label">Ways to improve</div>
           <ul class="improve-list">
             ${h.improvements.map((imp) => `<li><strong>${esc(imp.title)}</strong><span>${esc(imp.detail)}</span></li>`).join("")}
           </ul>
@@ -1152,26 +1230,36 @@
         ${filtered
           .map((s) => {
             const needsLogin = s.receipt === "LOGIN_REQUIRED";
-            const dotCls = !s.active ? "s-dot paused" : needsLogin || s.priceAlert ? "s-dot warn" : "s-dot";
+            const dotCls = !s.active ? "search-plat-dot paused" : needsLogin || s.priceAlert ? "search-plat-dot warn" : "search-plat-dot";
+            const plat = detectPlatformFromUrl(s.url, s.type);
+            const shortSummary = needsLogin
+              ? "Login needed"
+              : s.beforeAfter
+              ? `${s.beforeAfter.service}: ${s.beforeAfter.before} → ${s.beforeAfter.after}`
+              : s.summary.replace(" · Checked 8m ago", "").replace(" · Checked just now", "");
             return `
             <div class="search-row">
               <div class="search-row-main" data-open-search="${esc(s.id)}">
-                <span class="${dotCls}" aria-hidden="true"></span>
+                <span class="search-plat-col">
+                  ${platformIcon(plat, 16)}
+                  <span class="${dotCls}" aria-hidden="true"></span>
+                </span>
                 <div class="search-row-text">
                   <div class="search-row-title">
                     <span>${esc(s.name)}</span>
-                    <span class="search-type-tag">${s.type === "competitors" ? "Competitor" : "Lead source"}</span>
                   </div>
                   <div class="search-row-sub">
-                    ${needsLogin ? `<span class="receipt-login">${esc(s.summary)}</span>` : s.priceAlert ? `<span class="price-drop">${esc(s.summary)}</span>` : esc(s.summary)}
+                    ${needsLogin ? `<span class="receipt-login">${esc(shortSummary)}</span>` : s.priceAlert ? `<span class="price-drop">${esc(shortSummary)}</span>` : esc(shortSummary)}
                   </div>
                 </div>
               </div>
               <div class="search-row-actions">
                 ${needsLogin
-                  ? `<button type="button" class="btn btn-primary btn-sm" data-connect-site="${esc(s.id)}">Connect login</button>`
-                  : `<button type="button" class="btn btn-ghost btn-sm" data-check-search="${esc(s.id)}">Check</button>`}
-                <button type="button" class="btn btn-secondary btn-sm" data-open-search="${esc(s.id)}">Details</button>
+                  ? `<button type="button" class="btn btn-primary btn-sm" data-connect-site="${esc(s.id)}">Connect</button>`
+                  : `<button type="button" class="icon-btn icon-btn-sm" data-check-search="${esc(s.id)}" aria-label="Check now" title="Check now"><svg class="check-spin-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>`}
+                <button type="button" class="icon-btn icon-btn-sm row-chevron" data-open-search="${esc(s.id)}" aria-label="Details" title="Details">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
               </div>
             </div>`;
           })
@@ -1189,7 +1277,7 @@
         const s = state.searches.find((x) => x.id === pendingSiteSearchId);
         if (s) {
           $("connectSiteTitle").textContent = `Connect ${s.name}`;
-          $("connectSiteDesc").textContent = `${s.url} returned a login wall. Sign in once in a secure window — Zenvobird keeps only the session cookies so scheduled checks read it automatically.`;
+          $("connectSiteDesc").textContent = `${s.url} requires sign-in. Sign in once — we store only session cookies.`;
           openModal("connectSiteModal");
         }
       });
@@ -1200,10 +1288,10 @@
         const s = state.searches.find((x) => x.id === btn.getAttribute("data-check-search"));
         if (!s) return;
         btn.disabled = true;
-        btn.textContent = "Checking…";
+        btn.classList.add("spinning");
         setTimeout(() => {
-          s.summary = s.priceAlert ? s.summary : s.summary.replace(/Checked .*$/, "Checked just now");
-          if (!s.summary.includes("Checked")) s.summary += " · Checked just now";
+          btn.classList.remove("spinning");
+          btn.disabled = false;
           state.lastCheckedText = "Checked just now";
           saveState();
           renderAll();
@@ -1404,19 +1492,21 @@
       });
     }
 
-    // Multi-inbox Email Accounts (supports connecting both Gmail & Outlook simultaneously!)
     const gmailConn = state.inboxes.find((i) => i.provider === "gmail");
     const outlookConn = state.inboxes.find((i) => i.provider === "outlook");
     const emailRows = [
-      { id: "gmail", name: "Gmail", conn: gmailConn, desc: gmailConn ? `Connected as ${gmailConn.email} · 50 pitches/day ready` : "Send approved replies & Smart Pitches from Gmail" },
-      { id: "outlook", name: "Outlook", conn: outlookConn, desc: outlookConn ? `Connected as ${outlookConn.email} · 50 pitches/day ready` : "Send approved replies & Smart Pitches from Microsoft 365" }
+      { id: "gmail", icon: "gmail", name: "Gmail", conn: gmailConn, desc: gmailConn ? `${gmailConn.email} · 50/day` : "Not connected" },
+      { id: "outlook", icon: "outlook", name: "Outlook", conn: outlookConn, desc: outlookConn ? `${outlookConn.email} · 50/day` : "Not connected" }
     ];
     $("emailAccountsList").innerHTML = emailRows
       .map((acc) => `
         <div class="account-row">
-          <div class="account-row-info">
-            <strong>${esc(acc.name)}</strong>
-            <span>${esc(acc.desc)}</span>
+          <div class="account-row-left">
+            <span class="plat-ico-wrap">${platformIcon(acc.icon, 19)}</span>
+            <div class="account-row-info">
+              <strong>${esc(acc.name)}</strong>
+              <span>${esc(acc.desc)}</span>
+            </div>
           </div>
           <button type="button" class="btn ${acc.conn ? "btn-secondary" : "btn-primary"} btn-sm" data-email-acc="${esc(acc.id)}">
             ${acc.conn ? "Disconnect" : "Connect"}
@@ -1443,19 +1533,22 @@
     });
 
     const socialRows = [
-      { id: "facebook", name: "Facebook", desc: state.socialConnected.facebook ? "Session active · Watching local groups" : "Connect to watch private Facebook groups" },
-      { id: "nextdoor", name: "Nextdoor", desc: state.socialConnected.nextdoor ? "Session active · Watching nearby neighborhoods" : "Connect to catch nearby recommendations" },
-      { id: "reddit", name: "Reddit", desc: state.socialConnected.reddit ? "Session active · Watching local subreddits" : "Connect to reply directly on local threads" },
-      { id: "google", name: "Google Business Profile", desc: state.socialConnected.google ? "Connected · Watching & drafting review replies" : "Connect to reply to new Google reviews" }
+      { id: "facebook", icon: "facebook", name: "Facebook", desc: state.socialConnected.facebook ? "Active" : "Not connected" },
+      { id: "nextdoor", icon: "nextdoor", name: "Nextdoor", desc: state.socialConnected.nextdoor ? "Active" : "Not connected" },
+      { id: "reddit", icon: "reddit", name: "Reddit", desc: state.socialConnected.reddit ? "Active" : "Not connected" },
+      { id: "google", icon: "google", name: "Google Reviews", desc: state.socialConnected.google ? "Active" : "Not connected" }
     ];
     $("socialAccountsList").innerHTML = socialRows
       .map((acc) => {
         const isConn = !!state.socialConnected[acc.id];
         return `
         <div class="account-row">
-          <div class="account-row-info">
-            <strong>${esc(acc.name)}</strong>
-            <span>${esc(acc.desc)}</span>
+          <div class="account-row-left">
+            <span class="plat-ico-wrap">${platformIcon(acc.icon, 19)}</span>
+            <div class="account-row-info">
+              <strong>${esc(acc.name)}</strong>
+              <span>${esc(acc.desc)}</span>
+            </div>
           </div>
           <button type="button" class="btn ${isConn ? "btn-secondary" : "btn-ghost"} btn-sm" data-social-acc="${esc(acc.id)}">
             ${isConn ? "Connected" : "Connect"}
@@ -1592,13 +1685,13 @@
     const btn = $("checkNowBtn");
     const dot = $("statusDot");
     btn.disabled = true;
-    btn.textContent = "Checking…";
+    btn.classList.add("spinning");
     dot.classList.add("checking");
 
     setTimeout(() => {
       dot.classList.remove("checking");
+      btn.classList.remove("spinning");
       btn.disabled = false;
-      btn.textContent = "Check now";
       state.lastCheckedText = "Checked just now";
 
       const queueCount = state.leads.filter((l) => l.status === "queue").length;
@@ -1934,11 +2027,6 @@
         saveState();
         renderMessages();
       });
-    });
-    $("channelFilterSelect").addEventListener("change", (e) => {
-      state.msgChannel = e.target.value;
-      saveState();
-      renderMessages();
     });
     $("exportCsvBtn").addEventListener("click", exportLeadsCsv);
 
