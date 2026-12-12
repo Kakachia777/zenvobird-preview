@@ -43,6 +43,10 @@
     inboxFilter: "ALL",
     agentSubtab: "agents",
     showAddAgent: false,
+    addMode: "auto",
+    bizName: "Mobile Auto Detailing",
+    bizArea: "Austin, TX",
+    bizSite: "https://apexmobiledetailing.example",
     emailConnected: false,
     emailProvider: "",
     leads: [
@@ -95,7 +99,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
   function autoFitTextareas() {
@@ -141,6 +145,27 @@
         <button type="button" class="zb-pager-btn" data-act="next" aria-label="Next lead">${ICONS.chevR}</button>
       </div>
     ` : "";
+
+    const guideHtml = `
+      <div class="zb-guide-bar" aria-label="How Zenvobird works">
+        <button type="button" class="zb-guide-step done" data-nav="settings">
+          <span class="zb-guide-num">✓</span>
+          <span class="zb-guide-txt"><strong>1. Your business</strong><span>Profile saved</span></span>
+        </button>
+        <button type="button" class="zb-guide-step ${state.agents.length ? "done" : "on"}" data-act="open-add-agent">
+          <span class="zb-guide-num">${state.agents.length ? "✓" : "2"}</span>
+          <span class="zb-guide-txt"><strong>2. AI Agents watching</strong><span>${state.agents.length} active</span></span>
+        </button>
+        <button type="button" class="zb-guide-step ${waiting.length ? "on" : "done"}" data-nav="inbox">
+          <span class="zb-guide-num">${waiting.length ? "3" : "✓"}</span>
+          <span class="zb-guide-txt"><strong>3. Approve replies</strong><span>${waiting.length ? waiting.length + " waiting below" : "All caught up"}</span></span>
+        </button>
+      </div>
+    `;
+
+    const hintHtml = cur
+      ? `<p class="zb-step-hint"><strong>Next step</strong> · Review this lead and click <strong>Approve</strong> — Zenvobird drafted the reply for you.</p>`
+      : `<p class="zb-step-hint"><strong>Next step</strong> · Click <strong>Check now</strong> to scan immediately, or click <strong>+ New AI Agent</strong> to auto-build more agents.</p>`;
 
     const focusHtml = cur ? `
       <article class="zb-card">
@@ -205,6 +230,8 @@
             <button type="button" class="zb-btn-secondary" data-act="open-add-agent">${ICONS.plus}<span>New AI Agent</span></button>
           </div>
         </div>
+        ${guideHtml}
+        ${hintHtml}
         ${focusHtml}
         <div class="zb-sec-head">
           <h2>Your AI Agents</h2>
@@ -236,23 +263,55 @@
 
   function renderAgents() {
     const addForm = state.showAddAgent ? `
-      <form class="zb-card" id="zbAddAgentForm" style="margin-bottom:1rem">
-        <h2 style="margin-bottom:0.85rem">Create AI Agent</h2>
-        <div class="zb-form-grid">
-          <div class="zb-field">
-            <label for="agUrl">Website or community URL</label>
-            <input class="zb-input" id="agUrl" required placeholder="https://reddit.com/r/Austin or competitor site">
-          </div>
-          <div class="zb-field">
-            <label for="agPrompt">What should this AI Agent watch for?</label>
-            <input class="zb-input" id="agPrompt" required placeholder="e.g. People asking for mobile detailing or price changes">
-          </div>
+      <div class="zb-card" style="margin-bottom:1rem">
+        <div class="zb-mode-tabs" role="tablist">
+          <button type="button" class="zb-mode-tab ${state.addMode === "auto" ? "on" : ""}" data-addmode="auto">Auto-build for me</button>
+          <button type="button" class="zb-mode-tab ${state.addMode === "manual" ? "on" : ""}" data-addmode="manual">Paste a URL manually</button>
         </div>
-        <div class="zb-actions">
-          <button type="submit" class="zb-btn-primary">Create &amp; check now</button>
-          <button type="button" class="zb-btn-quiet" data-act="close-add-agent">Cancel</button>
-        </div>
-      </form>
+        ${state.addMode === "auto" ? `
+          <form id="zbAutoAgentForm">
+            <h2>Auto-build AI Agents</h2>
+            <p class="zb-sub" style="margin:0.25rem 0 0">Describe your business once — Zenvobird automatically finds the right local communities and creates working AI Agents for you.</p>
+            <div class="zb-vform">
+              <div class="zb-field">
+                <label for="autoWhat">What do you sell or do?</label>
+                <input class="zb-input" id="autoWhat" required value="${esc(state.bizName)}" placeholder="e.g. Mobile auto detailing, roof repair, wedding photography">
+              </div>
+              <div class="zb-field">
+                <label for="autoArea">Where are your customers?</label>
+                <input class="zb-input" id="autoArea" value="${esc(state.bizArea)}" placeholder="e.g. Austin, TX or Remote / Nationwide">
+              </div>
+              <div class="zb-field">
+                <label for="autoSite">Your website or a competitor site (optional)</label>
+                <input class="zb-input" id="autoSite" value="${esc(state.bizSite)}" placeholder="https://yoursite.com">
+              </div>
+            </div>
+            <div class="zb-actions">
+              <button type="submit" class="zb-btn-primary">Auto-create &amp; scan now</button>
+              <button type="button" class="zb-btn-quiet" data-act="close-add-agent">Cancel</button>
+            </div>
+          </form>
+        ` : `
+          <form id="zbAddAgentForm">
+            <h2>Create AI Agent from URL</h2>
+            <p class="zb-sub" style="margin:0.25rem 0 0">Paste any website, competitor pricing page, or community URL you want watched.</p>
+            <div class="zb-vform">
+              <div class="zb-field">
+                <label for="agUrl">Website or community URL</label>
+                <input class="zb-input" id="agUrl" required placeholder="https://reddit.com/r/Austin or competitor site">
+              </div>
+              <div class="zb-field">
+                <label for="agPrompt">What should this AI Agent watch for?</label>
+                <input class="zb-input" id="agPrompt" required placeholder="e.g. People asking for mobile detailing or price changes">
+              </div>
+            </div>
+            <div class="zb-actions">
+              <button type="submit" class="zb-btn-primary">Create &amp; check now</button>
+              <button type="button" class="zb-btn-quiet" data-act="close-add-agent">Cancel</button>
+            </div>
+          </form>
+        `}
+      </div>
     ` : "";
 
     const rows = state.agents.map(a => `
@@ -276,7 +335,7 @@
         <div class="zb-head">
           <div>
             <h1>AI Agents</h1>
-            <p class="zb-sub">Live agents reading web pages, JS apps, and local communities for you</p>
+            <p class="zb-sub">Describe what you sell to auto-build agents, or paste any URL manually</p>
           </div>
           <div class="zb-head-r">
             <button type="button" class="zb-btn-primary" data-act="toggle-add-agent">${ICONS.plus}<span>New AI Agent</span></button>
@@ -402,19 +461,20 @@
         </div>
         <div class="zb-stack">
           <form class="zb-card" id="zbBizForm">
-            <h2 style="margin-bottom:0.85rem">Business profile</h2>
-            <div class="zb-form-grid">
+            <h2>Business profile</h2>
+            <p class="zb-sub" style="margin:0.25rem 0 0">Used automatically when Zenvobird builds AI Agents and drafts replies.</p>
+            <div class="zb-vform">
               <div class="zb-field">
                 <label for="bizName">What do you do?</label>
-                <input class="zb-input" id="bizName" value="Mobile Auto Detailing">
+                <input class="zb-input" id="bizName" value="${esc(state.bizName)}">
               </div>
               <div class="zb-field">
                 <label for="bizArea">Where are your customers?</label>
-                <input class="zb-input" id="bizArea" value="Austin, TX">
+                <input class="zb-input" id="bizArea" value="${esc(state.bizArea)}">
               </div>
               <div class="zb-field">
                 <label for="bizSite">Website</label>
-                <input class="zb-input" id="bizSite" value="https://apexmobiledetailing.example">
+                <input class="zb-input" id="bizSite" value="${esc(state.bizSite)}">
               </div>
             </div>
             <button type="submit" class="zb-btn-primary">Save profile</button>
@@ -492,7 +552,7 @@
         document.getElementById("zbStatusTxt").textContent = "Checked just now";
         state.agents.forEach(a => { a.checked = "Checked just now"; });
         render();
-        toast("All 4 AI Agents checked cleanly");
+        toast("All " + state.agents.length + " AI Agents checked cleanly");
       }, 850);
       return;
     }
@@ -519,6 +579,13 @@
       return;
     }
 
+    const addModeBtn = e.target.closest("[data-addmode]");
+    if (addModeBtn) {
+      state.addMode = addModeBtn.getAttribute("data-addmode");
+      render();
+      return;
+    }
+
     const actBtn = e.target.closest("[data-act]");
     if (actBtn) {
       const act = actBtn.getAttribute("data-act");
@@ -532,9 +599,11 @@
       } else if (act === "open-add-agent") {
         state.tab = "agents";
         state.showAddAgent = true;
+        state.addMode = "auto";
         render();
       } else if (act === "toggle-add-agent") {
         state.showAddAgent = !state.showAddAgent;
+        if (state.showAddAgent) state.addMode = "auto";
         render();
       } else if (act === "close-add-agent") {
         state.showAddAgent = false;
@@ -615,7 +684,53 @@
   });
 
   document.addEventListener("submit", function (e) {
-    if (e.target && e.target.id === "zbAddAgentForm") {
+    if (e.target && e.target.id === "zbAutoAgentForm") {
+      e.preventDefault();
+      const what = document.getElementById("autoWhat").value.trim();
+      const area = document.getElementById("autoArea").value.trim();
+      const site = document.getElementById("autoSite").value.trim();
+      if (!what) return;
+      state.bizName = what;
+      state.bizArea = area;
+      state.bizSite = site;
+      const city = (area.split(",")[0] || "local").trim();
+      const citySlug = city.toLowerCase().replace(/[^a-z0-9]+/g, "") || "local";
+      const q = encodeURIComponent(what + (city ? " " + city : ""));
+      const nowId = Date.now();
+      const added = [
+        {
+          id: nowId + 1,
+          platform: "reddit",
+          title: "Reddit — " + what + (city ? " (" + city + ")" : ""),
+          url: "https://www.reddit.com/search/?q=" + q + "&sort=new",
+          checked: "Checked just now",
+          prompt: "People asking for " + what + (area ? " in " + area : "")
+        },
+        {
+          id: nowId + 2,
+          platform: "craigslist",
+          title: city + " Craigslist — " + what,
+          url: "https://" + citySlug + ".craigslist.org/search/ggg?query=" + encodeURIComponent(what),
+          checked: "Checked just now",
+          prompt: "Local buyer requests for " + what + (area ? " near " + area : "")
+        }
+      ];
+      if (site) {
+        const cleanSite = site.startsWith("http") ? site : "https://" + site;
+        added.push({
+          id: nowId + 3,
+          platform: "web",
+          title: cleanSite.replace(/^https?:\/\/(www\.)?/, "").slice(0, 48),
+          url: cleanSite,
+          checked: "Checked just now",
+          prompt: "Watch website pricing, packages, and service updates"
+        });
+      }
+      state.agents = added.concat(state.agents);
+      state.showAddAgent = false;
+      render();
+      toast("Auto-created " + added.length + " AI Agents & started live scan");
+    } else if (e.target && e.target.id === "zbAddAgentForm") {
       e.preventDefault();
       const url = document.getElementById("agUrl").value.trim();
       const prompt = document.getElementById("agPrompt").value.trim();
@@ -628,6 +743,9 @@
       toast("AI Agent created & checked just now");
     } else if (e.target && e.target.id === "zbBizForm") {
       e.preventDefault();
+      state.bizName = document.getElementById("bizName").value.trim();
+      state.bizArea = document.getElementById("bizArea").value.trim();
+      state.bizSite = document.getElementById("bizSite").value.trim();
       toast("Business profile saved");
     }
   });

@@ -881,10 +881,106 @@ html[data-theme="dark"] .zb-band {
   box-shadow: 0 0 0 3px var(--zb-accent-soft);
 }
 
+/* Calm 3-Step Immediate Guidance Strip on Today */
+.zb-guide-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+}
+
+.zb-guide-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--zb-surface);
+  border: 1px solid var(--zb-border);
+  color: var(--zb-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  min-width: 0;
+}
+
+.zb-guide-step:hover {
+  background: var(--zb-surface-soft);
+  border-color: var(--zb-border-strong);
+}
+
+.zb-guide-step.on {
+  border-color: var(--zb-accent);
+  background: var(--zb-accent-soft);
+}
+
+.zb-guide-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--zb-t-meta);
+  font-weight: 600;
+  flex: none;
+  background: var(--zb-surface-soft);
+  color: var(--zb-muted);
+}
+
+.zb-guide-step.done .zb-guide-num {
+  background: var(--zb-ok-soft);
+  color: var(--zb-ok);
+}
+
+.zb-guide-step.on .zb-guide-num {
+  background: var(--zb-accent);
+  color: #fff;
+}
+
+.zb-guide-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zb-guide-txt strong {
+  font-size: var(--zb-t-meta);
+  font-weight: 600;
+  color: var(--zb-ink);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zb-guide-txt span {
+  font-size: var(--zb-t-meta);
+  font-weight: 400;
+  color: var(--zb-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zb-step-hint {
+  font-size: var(--zb-t-meta);
+  font-weight: 400;
+  color: var(--zb-muted);
+  margin: 0 0 0.55rem;
+  line-height: 1.45;
+}
+
+.zb-step-hint strong {
+  color: var(--zb-ink);
+  font-weight: 600;
+}
+
 .zb-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
 }
 
 .zb-field label {
@@ -893,11 +989,46 @@ html[data-theme="dark"] .zb-band {
   color: var(--zb-ink-soft);
 }
 
-.zb-form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
+.zb-vform {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+  max-width: 520px;
+}
+
+.zb-mode-tabs {
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0.22rem;
+  border-radius: 10px;
+  background: var(--zb-surface-soft);
+  border: 1px solid var(--zb-border);
+  margin-bottom: 0.85rem;
+}
+
+.zb-mode-tab {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--zb-ink-soft);
+  font-size: var(--zb-t-meta);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.zb-mode-tab:hover {
+  color: var(--zb-ink);
+}
+
+.zb-mode-tab.on {
+  background: var(--zb-surface);
+  color: var(--zb-ink);
+  font-weight: 600;
+  box-shadow: var(--zb-shadow-sm);
 }
 
 .zb-conn-row {
@@ -984,6 +1115,9 @@ details.zb-fold p {
   }
   .zb-card {
     padding: 1.1rem;
+  }
+  .zb-guide-bar {
+    grid-template-columns: 1fr;
   }
   .zb-row {
     flex-direction: column;
